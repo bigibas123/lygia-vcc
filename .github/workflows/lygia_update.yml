@@ -39,9 +39,9 @@ jobs:
       - name: Get version from glsl file
         id: version_info
         run: |
-          MAJOR=`grep "define LYGIA_VERSION_MAYOR" ./version.glsl | cut --delimiter=" " --field=3`
-          MINOR=`grep "define LYGIA_VERSION_MINOR" ./version.glsl | cut --delimiter=" " --field=3`
-          PATCH=`grep "define LYGIA_VERSION_PATCH" ./version.glsl | cut --delimiter=" " --field=3`
+          MAJOR=`grep "define LYGIA_VERSION_MAYOR" ./version.hlsl | cut --delimiter=" " --field=3`
+          MINOR=`grep "define LYGIA_VERSION_MINOR" ./version.hlsl | cut --delimiter=" " --field=3`
+          PATCH=`grep "define LYGIA_VERSION_PATCH" ./version.hlsl | cut --delimiter=" " --field=3`
           echo "LYGIA_VERSION=${MAJOR}.${MINOR}.${PATCH}" >> "$GITHUB_ENV"
           echo "lygia_version=${MAJOR}.${MINOR}.${PATCH}" >> "$GITHUB_OUTPUT"
 
