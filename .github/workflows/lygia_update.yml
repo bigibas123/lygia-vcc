@@ -20,7 +20,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.1.1
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
         with: 
           repository: patriciogonzalezvivo/lygia
           fetch-tags: true
@@ -32,7 +32,7 @@ jobs:
           echo $PWD
       - name: Get package properties
         id: package_data
-        uses: zoexx/github-action-json-file-properties@1.0.4
+        uses: zoexx/github-action-json-file-properties@d02f28167f05bf70cd75352b11c25a4e8c39bf38
         with:
           file_path: "${{ env.PACKAGE_JSON }}"
 
@@ -53,7 +53,7 @@ jobs:
         run: zip -r "${{ steps.package_data.outputs.name }}-${{ steps.version_info.outputs.lygia_version }}.zip" . -x ".git/*"
       
       - name: Make Release
-        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844
+        uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b
         with:
           files: |
             ${{ steps.package_data.outputs.name }}-${{ steps.version_info.outputs.lygia_version }}.zip
