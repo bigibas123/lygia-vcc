@@ -46,17 +46,17 @@ jobs:
           echo "lygia_version=${MAJOR}.${MINOR}.${PATCH}" >> "$GITHUB_OUTPUT"
 
       - name: Replace Author in package.json with proper object expected by vcc nuke
-        run: jq '.author = {} | .author.name = "${{ steps.package_data.outputs.author }}" | .author.url = "https://patriciogonzalezvivo.com/" | .displayName = "${{ steps.package_data.outputs.name }}" | .licensesUrl = "https://lygia.xyz/license" | .version = "${{ inputs.tag }}"' ${{ env.PACKAGE_JSON }}  > tmp && mv tmp ${{ env.PACKAGE_JSON }}
+        run: jq '.author = {} | .author.name = "${{ steps.package_data.outputs.author }}" | .author.url = "https://patriciogonzalezvivo.com/" | .displayName = "${{ steps.package_data.outputs.name }}" | .licensesUrl = "https://lygia.xyz/license" | .version = "${{ steps.version_info.outputs.lygia_version }}"' ${{ env.PACKAGE_JSON }}  > tmp && mv tmp ${{ env.PACKAGE_JSON }}
       
       - name: Create Package Zip
         working-directory: "${{ env.PACKAGE_PATH }}"
-        run: zip -r "${{ steps.package_data.outputs.name }}-${{ inputs.tag }}.zip" . -x ".git/*"
+        run: zip -r "${{ steps.package_data.outputs.name }}-${{ steps.version_info.outputs.lygia_version }}.zip" . -x ".git/*"
       
       - name: Make Release
         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b
         with:
           files: |
-            ${{ steps.package_data.outputs.name }}-${{ inputs.tag }}.zip
+            ${{ steps.package_data.outputs.name }}-${{ steps.version_info.outputs.lygia_version }}.zip
             ${{ env.PACKAGE_JSON }}
             LICENSE.md
-          tag_name: ${{ inputs.tag }}
+          tag_name: ${{ steps.version_info.outputs.lygia_version }}
